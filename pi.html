@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador do Matisinn</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#ff0000;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:350px;
+background:#111;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 0 20px #000;
+}
+
+.topo{
+background:#00cc00;
+color:#fff;
+text-align:center;
+padding:15px;
+font-size:22px;
+font-weight:bold;
+}
+
+.painel{
+padding:20px;
+}
+
+input,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+input{
+background:#222;
+color:white;
+}
+
+button{
+background:#00cc00;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+background:#00aa00;
+}
+
+#gerador{
+display:none;
+}
+
+#resultado{
+display:none;
+margin-top:15px;
+background:#222;
+padding:10px;
+border-radius:8px;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="topo">
+GERADOR DO MATISINN
+</div>
+
+<div class="painel" id="login">
+
+<h3 style="color:white;text-align:center;">Login</h3>
+
+<input type="text" id="user" placeholder="Login">
+
+<input type="password" id="pass" placeholder="Senha">
+
+<button onclick="entrar()">Entrar</button>
+
+</div>
+
+<div class="painel" id="gerador">
+
+<h3 style="color:white;text-align:center;">
+Digite a marca do seu celular
+</h3>
+
+<input type="text" id="marca" placeholder="Samsung, Xiaomi, iPhone...">
+
+<button onclick="gerarSensi()">Gerar Sensi</button>
+
+<div id="resultado"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function entrar(){
+
+let user=document.getElementById("user").value;
+let pass=document.getElementById("pass").value;
+
+if(user==="mat" && pass==="teteu"){
+document.getElementById("login").style.display="none";
+document.getElementById("gerador").style.display="block";
+}else{
+alert("Login ou senha incorretos!");
+}
+
+}
+
+function gerarSensi(){
+
+let marca=document.getElementById("marca").value;
+
+let geral=Math.floor(Math.random()*21)+180;
+let red=Math.floor(Math.random()*21)+180;
+let x2=Math.floor(Math.random()*21)+180;
+let x4=Math.floor(Math.random()*21)+180;
+let awm=Math.floor(Math.random()*21)+180;
+
+document.getElementById("resultado").style.display="block";
+
+document.getElementById("resultado").innerHTML=
+"<b>Marca:</b> "+marca+
+"<br><br>🔥 Geral: "+geral+
+"<br>🎯 Red Dot: "+red+
+"<br>🔍 2X: "+x2+
+"<br>🔎 4X: "+x4+
+"<br>💥 AWM: "+awm;
+
+}
+
+</script>
+
+</body>
+</html>
